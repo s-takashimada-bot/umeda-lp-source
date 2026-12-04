@@ -40,7 +40,7 @@ export const story = {
 
 // 校舎長の実例（4店舗・月あたり・手作業→AI利用後）。測り直し 2026-11-08
 export const caseTasks = {
-  shift: { name: 'シフト作成と予約システムへの反映', before: '約6時間', after: '約1時間' },
+  shift: { name: 'シフト作成と予約システムへの反映', before: '約6時間', after: '約40分' },
   pl: { name: '損益と集客データの集計・チェック', before: '4〜5時間', after: '約30分' },
   payroll: { name: '給与〆', before: '約3.5時間', after: '約1時間' },
   attendance: { name: '勤怠〆', before: '約3時間', after: '約20分' },
@@ -50,9 +50,10 @@ export const caseOther = {
   name: 'その他',
   detail: '広告効果の集計・レジ金〆・債権チェック・予約枠の設定・求人スカウト送信・求人掲載更新',
   before: '約12.5時間',
-  after: '約1時間30分',
+  after: '約1時間',
 };
-export const caseTotal = { before: '約32〜33時間', after: '約4時間50分', rate: '約85%' };
+// 12/4 本人：今の実際の作業時間は約4時間（シフト作成で20分・その他で30分短くなった）。割合も約88%に合わせる
+export const caseTotal = { before: '約32〜33時間', after: '約4時間', rate: '約88%' };
 export const caseNameOnly = ['口コミ返信', '店長ミーティングの集計と議事録', 'スタッフのフォロー面談の日程調整', '限定デザインの更新', '助成金の書類の準備'];
 export const caseNote = '校舎長の実例です（4店舗・月あたり）。結果は人によって異なります。';
 

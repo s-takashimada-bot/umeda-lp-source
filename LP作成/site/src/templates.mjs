@@ -268,7 +268,7 @@ function caseStudy(ctx, v) {
     : ready.map((s) => `<figure class="screen"><a class="screen-thumb" href="${ctx.base}${s.file}" target="_blank" rel="noopener" data-track="screen_open" data-where="case"><img src="${ctx.base}${s.file}" alt="${esc(s.caption)}" loading="lazy"><span class="screen-zoom">タップで拡大</span></a><figcaption>${s.caption}</figcaption></figure>`).join('');
   return `<section class="sec sec-case" id="case">
   <div class="container">
-    ${sectionHead('4店舗の業務が、<br class="sp-only">月30時間超から約5時間に', { eyebrow: '校舎長の実例', lead: '手作業でやれば毎月かかる時間と、AIで自動化した今の時間です（4店舗・月あたり）。' })}
+    ${sectionHead('4店舗の業務が、<br class="sp-only">月30時間超から約4時間に', { eyebrow: '校舎長の実例', lead: '手作業でやれば毎月かかる時間と、AIで自動化した今の時間です（4店舗・月あたり）。' })}
     <div class="total-band">
       <div><span class="tb-label">手作業なら</span><span class="tb-num">${C.caseTotal.before}</span></div>
       <div class="tb-arrow" aria-hidden="true">${icon('arrowBig')}</div>
