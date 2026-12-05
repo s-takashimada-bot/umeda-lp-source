@@ -55,22 +55,49 @@ for (const k of giftOrder) {
 
 // 11/15 公式LINEセッションの依頼：個別無料相談会の予約ページ（../../SNS/公式Line/個別相談会_予約/page/）を /soudan/ に置く。
 // config.soudan.enabled が true のときだけ（本人の了承が出るまで false）。公開用ではLPと同じ扱い（noindexを外し、計測タグを入れる）
+// 12/5 本人：オンライン個別無料相談会は中止（LINEに限らず）→ 本部の無料ウェブセミナー（90分）へ。
+// 11/30のLINE一斉配信に /soudan/ のURLが入っているので、URLは開けるまま「受付を終了しました」の案内にする（公式LINEセッションの提案）。検索には載せない
 if (config.soudan?.enabled) {
+  const closed = config.soudan.closed && config.seminarUrl;
   const sdSrc = join(root, '../../SNS/公式Line/個別相談会_予約/page');
-  if (existsSync(join(sdSrc, 'index.html'))) {
+  if (closed) {
+    const u = config.seminarUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    await mkdir(join(out, 'soudan'), { recursive: true });
+    await writeFile(join(out, 'soudan/index.html'), `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個別無料相談会の受付は終了しました｜MIRAI CAMP® 大阪梅田校</title>
+<style>body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:#1b2440;background:#eef3fa;line-height:1.8}
+.box{max-width:560px;margin:48px auto;padding:32px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(20,40,90,.08)}
+.logo{font-weight:800;letter-spacing:.04em}.logo span{display:block;color:#e8731a;font-size:14px}
+h1{font-size:22px;margin:24px 0 12px}p{margin:0 0 12px}.sem{background:#f4f7fc;border-radius:12px;padding:16px;margin:20px 0}
+.sem b{display:block;font-size:17px}.btn{display:block;text-align:center;background:#e8731a;color:#fff;font-weight:800;text-decoration:none;padding:16px;border-radius:999px;font-size:17px;margin-top:16px}
+.fine{font-size:13px;color:#5b6478}.back{display:inline-block;margin-top:20px;color:#1b2f6b}</style></head>
+<body><main class="box">
+<div class="logo">MIRAI CAMP®<span>大阪梅田校</span></div>
+<h1>個別無料相談会の受付は終了しました</h1>
+<p>オンラインの個別無料相談会は、受付を終了しました。ご案内をご覧いただき、ありがとうございました。</p>
+<p>講座の内容や、AIで何ができるのかを知りたい方は、無料のウェブセミナーにご参加ください。</p>
+<div class="sem"><b>無料オンラインセミナー</b>毎週 水・土 19:00〜／Zoomで約90分／参加無料<br>AIで何ができるのか、2日間で何をするのかを、初めての方にもやさしくお伝えします。
+<a class="btn" href="${u}" data-track="seminar_click" data-where="soudan_closed">セミナーの日程を見て予約する</a></div>
+<p class="fine">スマホでは、LINEアプリが開いてから日程を選べます。</p>
+<a class="back" href="../">大阪梅田校のトップページへ ›</a>
+</main></body></html>
+`);
+  } else if (existsSync(join(sdSrc, 'index.html'))) {
     await cp(sdSrc, join(out, 'soudan'), { recursive: true });
-    const isRelease = process.argv.includes('--release');
-    if (isRelease || process.argv.includes('--tags')) {
-      const a = config.analytics || {};
-      const ga = a.googleTag ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${a.googleTag}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>`
-        : a.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${a.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${a.ga4}');</script>` : '';
-      const px = a.metaPixel ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${a.metaPixel}');fbq('track','PageView');</script>` : '';
-      let h = await readFile(join(out, 'soudan/index.html'), 'utf8');
-      if (isRelease) h = h.replace(/<meta name="robots" content="noindex">\s*/, '');
-      h = h.replace('</head>', `${ga}${px}</head>`);
-      await writeFile(join(out, 'soudan/index.html'), h);
-    }
   } else tracker.need('相談会の予約ページがない：SNS/公式Line/個別相談会_予約/page/index.html');
+  const isRelease = process.argv.includes('--release');
+  if (existsSync(join(out, 'soudan/index.html')) && (isRelease || process.argv.includes('--tags'))) {
+    const a = config.analytics || {};
+    const ga = a.googleTag ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${a.googleTag}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>`
+      : a.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${a.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${a.ga4}');</script>` : '';
+    const px = a.metaPixel ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${a.metaPixel}');fbq('track','PageView');</script>` : '';
+    let h = await readFile(join(out, 'soudan/index.html'), 'utf8');
+    if (isRelease && !closed) h = h.replace(/<meta name="robots" content="noindex">s*/, '');
+    h = h.replace('</head>', `${ga}${px}</head>`);
+    if (closed) h = h.replace('</body>', `<script>document.addEventListener('click',function(e){var a=e.target.closest('[data-track]');if(!a)return;try{if(window.gtag)gtag('event',a.getAttribute('data-track'),{where:a.getAttribute('data-where')});if(window.fbq)fbq('trackCustom',a.getAttribute('data-track'));}catch(x){}});</script></body>`);
+    await writeFile(join(out, 'soudan/index.html'), h);
+  }
 }
 
 const html_has_memo = [];

@@ -826,6 +826,7 @@ function hqFirstStep(ctx, v) {
 </section>`;
 }
 
+// 12/5 本人：一番下の「オンライン30分の個別相談会」は、本部の無料セミナー（90分・config.seminarUrl）に置き換えた
 // 最後の呼びかけ（11/12 本人：本部LPの最後の表現・説明がよい → 本部の文のまま。「説明会」は梅田校の呼び方「無料セミナー」に）
 function hqFinal(ctx, v) {
   const f = v.final || C.hq.final;
@@ -847,7 +848,7 @@ function hqFinal(ctx, v) {
     ${LINE_GIFT_NOTE}
     <p class="cta-note">LINEから簡単に申込めます。まずは話を聞くだけでもOK。<br>LINE登録だけでは、お申込みにはなりません。</p>
     ${applyLink(ctx, { cls: 'text-link', where: 'final' })}
-    ${ctx.config.soudan?.enabled ? `<div class="soudan-link"><p>個別に相談したい方へ｜オンライン30分・無料の個別相談会　<a href="${ctx.base}soudan/" data-track="soudan_click" data-where="final">相談会を予約する ›</a></p><p class="fine">講座のご案内は、聞きたい方にだけお伝えします。相談だけでも大丈夫です。</p></div>` : ''}
+    ${ctx.config.seminarUrl ? `<div class="soudan-link"><p>まずは話を聞いてみたい方へ｜本部の無料オンラインセミナー（Zoom・約90分・参加無料／毎週水・土 19:00〜）　<a href="${esc(ctx.config.seminarUrl)}" target="_blank" rel="noopener" data-track="seminar_click" data-where="final">セミナーを予約する ›</a></p><p class="fine">AIで何ができるのか、2日間で何をするのかを、初めての方にもやさしくお伝えします。</p></div>` : ''}
   </div>
 </section>`;
 }
