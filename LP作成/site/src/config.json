@@ -145,5 +145,10 @@
     "_説明": "個別無料相談会の予約ページを /soudan/ に置き、個人向けページの一番下に相談窓口のリンクを出す（11/15 本人：A案で公開）"
   },
   "released": true,
-  "_released_説明": "11/17 本部の承認が出て本公開（検索に載る・計測タグあり）。true の間は node deploy.mjs が公開用で送る"
+  "_released_説明": "11/17 本部の承認が出て本公開（検索に載る・計測タグあり）。true の間は node deploy.mjs が公開用で送る",
+  "lineAd": {
+    "_説明": "12/5 本人：広告から来た人のLINE登録を媒体別に数える。URLが utm_medium=cpc で utm_source が google / x のときだけ、ページ内のLINEボタンの行き先をこの経路に差し替える（main.js。LP内を移動しても同じタブでは維持）。それ以外は line のページ別URLのまま",
+    "google": "https://lin.ee/8i7divq",
+    "x": "https://lin.ee/slxLXTr"
+  }
 }

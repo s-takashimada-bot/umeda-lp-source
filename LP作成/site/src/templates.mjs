@@ -108,6 +108,7 @@ export function layout(ctx, { title, desc, body, pageKey, lineKey = 'top', noSti
   const siteData = {
     page: pageKey,
     schedule: { openStart: config.schedule.openStart, openEnd: config.schedule.openEnd, afterOpenLabel: config.schedule.afterOpenLabel },
+    lineAd: config.lineAd ? { google: config.lineAd.google, x: config.lineAd.x } : undefined,
   };
 
   return `<!doctype html>
