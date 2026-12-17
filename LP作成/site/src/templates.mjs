@@ -848,7 +848,7 @@ function hqFinal(ctx, v) {
     ${LINE_GIFT_NOTE}
     <p class="cta-note">LINEから簡単に申込めます。まずは話を聞くだけでもOK。<br>LINE登録だけでは、お申込みにはなりません。</p>
     ${applyLink(ctx, { cls: 'text-link', where: 'final' })}
-    ${ctx.config.seminarUrl ? `<div class="soudan-link"><p>まずは話を聞いてみたい方へ｜本部の無料オンラインセミナー（Zoom・約90分・参加無料／毎週水・土 19:00〜）　<a href="${esc(ctx.config.seminarUrl)}" target="_blank" rel="noopener" data-track="seminar_click" data-where="final">セミナーを予約する ›</a></p><p class="fine">AIで何ができるのか、2日間で何をするのかを、初めての方にもやさしくお伝えします。</p></div>` : ''}
+    ${ctx.config.seminarUrl ? `<div class="soudan-link"><p>まずは話を聞いてみたい方へ｜本部の無料オンラインセミナー（Zoom・約90分・参加無料／毎週水・土21:00〜）　<a href="${esc(ctx.config.seminarUrl)}" target="_blank" rel="noopener" data-track="seminar_click" data-where="final">セミナーを予約する ›</a></p><p class="fine">AIで何ができるのか、2日間で何をするのかを、初めての方にもやさしくお伝えします。</p></div>` : ''}
   </div>
 </section>`;
 }
