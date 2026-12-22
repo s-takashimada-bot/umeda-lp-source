@@ -153,6 +153,8 @@
   "lineAd": {
     "_説明": "12/5 本人：広告から来た人のLINE登録を媒体別に数える。URLが utm_medium=cpc で utm_source が google / x のときだけ、ページ内のLINEボタンの行き先をこの経路に差し替える（main.js。LP内を移動しても同じタブでは維持）。それ以外は line のページ別URLのまま",
     "google": "https://lin.ee/8i7divq",
-    "x": "https://lin.ee/slxLXTr"
+    "x": "https://lin.ee/slxLXTr",
+    "chatgpt": "https://lin.ee/oVSwLjj",
+    "_chatgpt_説明": "12/22 ChatGPT広告（OpenAI Ads）用。LINE経路「広告／ChatGPT広告／開校2026-12」（manager targeting 7525283）"
   }
 }
