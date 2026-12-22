@@ -108,7 +108,7 @@ export function layout(ctx, { title, desc, body, pageKey, lineKey = 'top', noSti
   const siteData = {
     page: pageKey,
     schedule: { openStart: config.schedule.openStart, openEnd: config.schedule.openEnd, afterOpenLabel: config.schedule.afterOpenLabel },
-    lineAd: config.lineAd ? { google: config.lineAd.google, x: config.lineAd.x } : undefined,
+    lineAd: config.lineAd ? Object.fromEntries(Object.entries(config.lineAd).filter(([k, v]) => !k.startsWith('_') && typeof v === 'string')) : undefined,
   };
 
   return `<!doctype html>
