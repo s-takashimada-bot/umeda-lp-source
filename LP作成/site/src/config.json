@@ -24,6 +24,8 @@
     "ga4": "G-TVJSMF936B",
     "googleTag": "GTM-NLTZWJD7",
     "metaPixel": "1593407955870947",
+    "openaiPixel": "VghXZNKKV8FVmJowitJXMA",
+    "_openaiPixelの説明": "OpenAI広告（ChatGPT広告）の計測タグ「梅田校LP」。12/23 本人の同意で発行。自動詳細マッチングはオフ。ページ表示＝page_viewed、LINEボタン＝lead_created",
     "_説明": "ga4＝Googleアナリティクスの測定ID（アカウント「MIRAI CAMP 大阪梅田校」・プロパティ「大阪梅田校LP（miraicamp-osaka-umeda.jp）」・ストリームID 16312202157。miraicamp.osaka.umeda@gmail.com で11/10作成）。googleTag＝アナリティクスの管理画面が「貼り付けるコード」として出すGoogleタグの番号（この番号で読み込むと、測定IDへ送られる）。metaPixel＝Metaのデータセット「MIRAI CAMP 大阪梅田校 LP」（11/9作成。ビジネスポートフォリオ「MIRAI CAMP 大阪梅田校」ID 1158262453555874 の中）。計測タグは公開用（--release）でだけ読み込む。手元で動作を確かめるときだけ node build.mjs --preview --tags"
   },
   "schedule": {

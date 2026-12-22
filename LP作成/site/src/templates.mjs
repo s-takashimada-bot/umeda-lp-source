@@ -99,6 +99,7 @@ export function layout(ctx, { title, desc, body, pageKey, lineKey = 'top', noSti
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>` : config.analytics.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(config.analytics.ga4)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(config.analytics.ga4)}');</script>` : '';
   const px = tags && config.analytics.metaPixel ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(config.analytics.metaPixel)}');fbq('track','PageView');</script>` : '';
+  const oa = tags && config.analytics.openaiPixel ? `<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"${esc(config.analytics.openaiPixel)}"});oaiq("measure","page_viewed",{type:"contents"});</script>` : '';
   if (!config.analytics.ga4) ctx.tracker.need('Googleアナリティクスの測定ID（ga4）');
   if (!config.analytics.metaPixel) ctx.tracker.need('Metaピクセルの番号（metaPixel）');
 
@@ -135,6 +136,7 @@ ${og ? `<meta property="og:image" content="${esc(og)}"><meta property="og:image:
 <link rel="stylesheet" href="${base}assets/css/style.css?v=${ASSET_V}">
 ${ga}
 ${px}
+${oa}
 </head>
 <body class="page-${pageKey}${draft ? ' is-draft' : ''}">
 ${draft ? '<div class="draft-banner">下書き｜点線の枠＝公開前に埋める項目</div>' : ''}
@@ -1243,12 +1245,12 @@ export function privacyPage(ctx) {
     <h2>3. 第三者への提供</h2>
     <p class="body">法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。ただし、講座の申込・決済・受講者の管理はMIRAI CAMP本部のシステムで行うため、その範囲でMIRAI CAMP本部と情報を共有します。</p>
     <h2>4. アクセス解析と広告の計測</h2>
-    <p class="body">当サイトでは、利用状況の把握と広告の効果の測定のため、Googleアナリティクスと、Meta社（Facebook・Instagram）の計測タグを使用することがあります。これらはCookieなどを使って、個人を特定しない形で情報を集めます。ブラウザの設定でCookieを無効にすることもできます。</p>
+    <p class="body">当サイトでは、利用状況の把握と広告の効果の測定のため、Googleアナリティクスと、Meta社（Facebook・Instagram）・OpenAI社（ChatGPT）の計測タグを使用することがあります。これらはCookieなどを使って、個人を特定しない形で情報を集めます。ブラウザの設定でCookieを無効にすることもできます。</p>
     <h2>5. 開示・訂正・削除のご請求</h2>
     <p class="body">ご本人からの開示・訂正・利用停止・削除のご請求には、ご本人であることを確認したうえで対応します。お問い合わせはLINE公式アカウント、または特定商取引法に基づく表記に記載の連絡先からどうぞ。</p>
     <h2>6. 改定</h2>
     <p class="body">このポリシーは、必要に応じて改定することがあります。</p>
-    <p class="body">制定：2026年11月</p>
+    <p class="body">制定：2026年11月／改定：2026年12月23日</p>
   </div>
 </section>`;
   return layout(ctx, { title: 'プライバシーポリシー｜MIRAI CAMP® 大阪梅田校', desc: 'MIRAI CAMP® 大阪梅田校のプライバシーポリシーです。', body, pageKey: 'legal', noSticky: true });
