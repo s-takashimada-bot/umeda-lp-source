@@ -43,7 +43,7 @@ if (!out('git', ['status', '--porcelain'], { cwd: dir })) {
   console.log('変更はありません（送っていません）');
 } else {
   const stamp = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-  run('git', ['commit', '-q', '-m', `${release ? '公開用' : '確認用'}を更新（${stamp}）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`], { cwd: dir });
+  run('git', ['commit', '-q', '-m', `${release ? '公開用' : '確認用'}を更新（${stamp}）\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`], { cwd: dir });
   run('git', ['push', '-q', 'origin', 'HEAD:main'], { cwd: dir });
   console.log(`送りました → ${url || repo}（反映まで1〜2分）`);
 }

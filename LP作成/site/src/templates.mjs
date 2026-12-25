@@ -81,7 +81,7 @@ function sectionHead(title, { eyebrow = '', lead = '' } = {}) {
 
 // ---------- レイアウト ----------
 
-export function layout(ctx, { title, desc, body, pageKey, lineKey = 'top', noSticky = false }) {
+export function layout(ctx, { title, desc, body, pageKey, lineKey = 'top', noSticky = false, headExtra = '' }) {
   const { config, draft, base } = ctx;
   const noindex = ctx.noindex ?? draft; // 下書き・確認用は検索エンジンに載せない。計測タグも読み込まない
   const canonical = config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${ctx.path}` : '';
@@ -133,6 +133,7 @@ ${og ? `<meta property="og:image" content="${esc(og)}"><meta property="og:image:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+${headExtra}
 <link rel="stylesheet" href="${base}assets/css/style.css?v=${ASSET_V}">
 ${ga}
 ${px}
@@ -951,6 +952,36 @@ function hqGiftAll(ctx, variants, order) {
 </section>`;
 }
 
+// 12/26 本人：トップだけ「今の最初の画面（A）」と「案B（梅田の写真＋見出し＋ボタン。動画はすぐ下で押して再生）」を半分ずつ出して比べる。
+// どちらの版かは<head>の小さなスクリプトで、描画の前に決める（ちらつき防止）。同じ人には同じ版（localStorage）。
+// ?v=a / ?v=b で版を指定して開ける。そのアクセスは保存せず、計測に lp_test=1・traffic_type=internal を付ける（GA4で除外できる）
+const HERO_AB_HEAD = `<script>(function(){var d=document.documentElement,K='mc_hero_v',v=null,test=0;
+try{var m=location.search.match(/[?&]v=([ab])(?:&|#|$)/i);if(m){v=m[1].toLowerCase();test=1;}}catch(e){}
+if(!v){try{v=localStorage.getItem(K);}catch(e){}if(v!=='a'&&v!=='b'){try{v=sessionStorage.getItem(K);}catch(e){}}
+if(v!=='a'&&v!=='b'){v=Math.random()<0.5?'a':'b';try{localStorage.setItem(K,v);}catch(e){try{sessionStorage.setItem(K,v);}catch(e2){}}}}
+d.setAttribute('data-hv',v);if(test)d.setAttribute('data-hv-test','1');
+try{window.dataLayer=window.dataLayer||[];var p={hero_variant:v};if(test){p.lp_test='1';p.traffic_type='internal';}(function(){window.dataLayer.push(arguments);})('set',p);}catch(e){}
+})();</script>`;
+
+// 案B：最初の画面の下に置く「15秒でわかる」動画（押したら読み込んで再生。自動再生・くり返しなし）
+function hvVideoSection(ctx) {
+  const c = ctx.config;
+  if (!c.heroVideo) return '';
+  const poster = c.heroVideoPoster ? `${ctx.base}${c.heroVideoPoster}` : '';
+  return `<section class="sec hv-video" id="hv-video" data-hv-video>
+  <div class="container narrow center">
+    <h2 class="hv-title">15秒でわかる MIRAI CAMP</h2>
+    <div class="hv-player" data-hv-player data-src="${ctx.base}${c.heroVideo}">
+      <button class="hv-play" type="button" data-track="hero_video_play" data-where="hero_b" aria-label="MIRAI CAMP 大阪梅田校の紹介動画（15秒・音声なし）を再生する">
+        ${poster ? `<img src="${poster}" alt="" width="1280" height="720" loading="lazy">` : ''}
+        <span class="hv-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+    <p class="fine">押すと再生します（音は出ません）</p>
+  </div>
+</section>`;
+}
+
 // 11/12 本人：トップも本部LPの形に（対象を選ぶカードは、お悩みのすぐ後）
 function hqTopPage(ctx, variants, order) {
   const v = {
@@ -972,6 +1003,7 @@ function hqTopPage(ctx, variants, order) {
   };
   const body = [
     hqHero(ctx, v),
+    hvVideoSection(ctx),
     pains(ctx, v),
     chooseSec(ctx, variants, order),
     hqReassure(ctx, v),
@@ -999,6 +1031,7 @@ function hqTopPage(ctx, variants, order) {
     body,
     pageKey: 'top',
     lineKey: 'top',
+    headExtra: HERO_AB_HEAD,
   });
 }
 
