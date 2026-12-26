@@ -163,7 +163,7 @@ ${body}
     <div class="footer-brand">
       <p class="footer-name">MIRAI CAMP<sup>®</sup> 大阪梅田校</p>
       <p>${esc(config.venue.address)}</p>
-      <p>大阪梅田校の運営：${esc(config.company)}</p>
+      <p>運営：${esc(config.company)}</p>
     </div>
     <nav class="footer-links" aria-label="サイト内">
       <a href="${base}owner/">経営者・個人事業主の方</a>
@@ -1251,7 +1251,7 @@ export function tokushohoPage(ctx) {
   const t = ctx.config.tokushoho;
   const p = ctx.config.price;
   const mail = (a) => `<a href="mailto:${esc(a)}">${esc(a)}</a>`;
-  // 講座の契約の相手は、個人も法人も本部（株式会社MIRAI CAMP）。研修を行うのは大阪梅田校（12/25 本人。11/11の「契約は株式会社GHD」から変更）
+  // 講座の契約の相手は加盟店（株式会社GHD）。11/11 本人「契約は株式会社GHD」。申込と決済の受付だけ、本部の申込ページを使う
   const rows = [
     ['販売事業者', t.seller],
     ['運営統括責任者', t.representative],
@@ -1259,7 +1259,6 @@ export function tokushohoPage(ctx) {
     ['電話番号', t.phone],
     ['メールアドレス（苦情・相談の窓口）', mail(t.email)],
     ['販売するサービス', t.service],
-    ['研修の実施', t.trainer],
     ['販売価格', `MIRAI CAMP 2日間講座：${p.course.replace('（税込）', '（税込・一括払い）')}`],
     ['商品代金以外の必要料金', t.extraCosts],
     ['お支払い方法', t.payment],
@@ -1303,7 +1302,7 @@ export function privacyPage(ctx) {
     <h2>4. アクセス解析と広告の計測</h2>
     <p class="body">当サイトでは、利用状況の把握と広告の効果の測定のため、Googleアナリティクスと、Meta社（Facebook・Instagram）・OpenAI社（ChatGPT）の計測タグを使用することがあります。これらはCookieなどを使って、個人を特定しない形で情報を集めます。ブラウザの設定でCookieを無効にすることもできます。</p>
     <h2>5. 開示・訂正・削除のご請求</h2>
-    <p class="body">ご本人からの開示・訂正・利用停止・削除のご請求には、ご本人であることを確認したうえで対応します。お問い合わせはLINE公式アカウント、またはメール（<a href="mailto:${esc(c.contactEmail)}">${esc(c.contactEmail)}</a>）からどうぞ。</p>
+    <p class="body">ご本人からの開示・訂正・利用停止・削除のご請求には、ご本人であることを確認したうえで対応します。お問い合わせはLINE公式アカウント、または特定商取引法に基づく表記に記載の連絡先からどうぞ。</p>
     <h2>6. 改定</h2>
     <p class="body">このポリシーは、必要に応じて改定することがあります。</p>
     <p class="body">制定：2026年11月／改定：2026年12月23日</p>
