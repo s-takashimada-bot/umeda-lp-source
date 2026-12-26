@@ -532,10 +532,24 @@ function finalCta(ctx, v) {
 
 // ---------- 本部LPの形（11/12 本人。まずサロン版。variant の layout: 'hq' で使う） ----------
 
+// 校舎長の数字のカード＋ひとこと（最初の画面。案Bでは15秒動画のすぐ下）
+function resultCard(ctx) {
+  const t = C.caseTotal;
+  return `<div class="result-card">
+          <p class="rc-label">校舎長の4店舗の業務（月あたり）</p>
+          <div class="rc-row">
+            <div class="rc-before"><span>手作業なら</span><strong>${t.before}</strong></div>
+            <div class="rc-arrow" aria-hidden="true">${icon('arrowBig')}</div>
+            <div class="rc-after"><span>AIを使って</span><strong>${t.after}</strong></div>
+          </div>
+          <p class="rc-note">${C.caseNote}</p>
+        </div>
+        ${talk(ctx, 'AIのおかげで、会社員をしながら4店舗を回せています。', { side: 'left' })}`;
+}
+
 // 最初の画面：はじめは動画だけを見せ、スクロールすると動画が背景になって、見出しが上に重なる（本人「まず動画単体で見せて、スライドすると背景になるように」）
 // 動画の字幕は、スクロールで暗くかぶせることで見出しと重ならない
 function hqHero(ctx, v) {
-  const t = C.caseTotal;
   const c = ctx.config;
   // 11/14 本人：ページごとの動画（v.hero があればそちらを使う。サロン版から）
   const hv = v.hero || {};
@@ -548,6 +562,7 @@ function hqHero(ctx, v) {
     <div class="hq-shade" data-hq-shade></div>
     <p class="hq-scroll" data-hq-hint><span>スクロール</span>${icon('arrow')}</p>
   </div>
+  ${v.key === 'top' && c.heroBgVideo ? `<div class="hv-bg" aria-hidden="true"><video data-hv-bg data-wide="${ctx.base}${c.heroBgVideo}" data-tall="${ctx.base}${c.heroBgVideoTall || c.heroBgVideo}" muted loop playsinline preload="none" tabindex="-1"></video></div>` : ''}
   <div class="hero hq-hero-body">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -570,16 +585,7 @@ function hqHero(ctx, v) {
         <p class="cta-note">LINE登録だけでは、お申込みにはなりません。</p>`}
       </div>
       <div class="hero-visual">
-        <div class="result-card">
-          <p class="rc-label">校舎長の4店舗の業務（月あたり）</p>
-          <div class="rc-row">
-            <div class="rc-before"><span>手作業なら</span><strong>${t.before}</strong></div>
-            <div class="rc-arrow" aria-hidden="true">${icon('arrowBig')}</div>
-            <div class="rc-after"><span>AIを使って</span><strong>${t.after}</strong></div>
-          </div>
-          <p class="rc-note">${C.caseNote}</p>
-        </div>
-        ${talk(ctx, 'AIのおかげで、会社員をしながら4店舗を回せています。', { side: 'left' })}
+        ${resultCard(ctx)}
       </div>
     </div>
   </div>
@@ -952,7 +958,7 @@ function hqGiftAll(ctx, variants, order) {
 </section>`;
 }
 
-// 12/26 本人：トップだけ「今の最初の画面（A）」と「案B（梅田の写真＋見出し＋ボタン。動画はすぐ下で押して再生）」を半分ずつ出して比べる。
+// 12/26 本人：トップだけ「今の最初の画面（A）」と「案B（アイキャッチの動画を背景に流す＋見出し＋ボタン。字幕入りの15秒動画はすぐ下で押して再生。背景は12/26に本人の指示で梅田の写真から動画に変更）」を半分ずつ出して比べる。
 // どちらの版かは<head>の小さなスクリプトで、描画の前に決める（ちらつき防止）。同じ人には同じ版（localStorage）。
 // ?v=a / ?v=b で版を指定して開ける。そのアクセスは保存せず、計測に lp_test=1・traffic_type=internal を付ける（GA4で除外できる）
 const HERO_AB_HEAD = `<script>(function(){var d=document.documentElement,K='mc_hero_v',v=null,test=0;
@@ -978,6 +984,9 @@ function hvVideoSection(ctx) {
       </button>
     </div>
     <p class="fine">押すと再生します（音は出ません）</p>
+    <div class="hv-result">
+        ${resultCard(ctx)}
+    </div>
   </div>
 </section>`;
 }
