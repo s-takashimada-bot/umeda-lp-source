@@ -532,6 +532,16 @@ function finalCta(ctx, v) {
 
 // ---------- 本部LPの形（11/12 本人。まずサロン版。variant の layout: 'hq' で使う） ----------
 
+// 案Bの背景に流す動画（字幕なし）。トップは config.json の heroBgVideo、ほかのページは content の hero.bg / hero.bgTall
+function heroBg(ctx, v, tall) {
+  const h = v.hero || {};
+  const on = ctx.config.heroAbPages || ['top'];
+  if (!on.includes(v.key) && !process.env.HERO_AB_ALL) return ''; // 公開の了承が出たページだけ（HERO_AB_ALL=1 で全ページを手元で確認）
+  const wide = v.key === 'top' ? ctx.config.heroBgVideo : h.bg;
+  if (!tall) return wide || '';
+  return (v.key === 'top' ? ctx.config.heroBgVideoTall : h.bgTall) || wide || '';
+}
+
 // 校舎長の数字のカード＋ひとこと（最初の画面。案Bでは15秒動画のすぐ下）
 function resultCard(ctx) {
   const t = C.caseTotal;
@@ -562,7 +572,7 @@ function hqHero(ctx, v) {
     <div class="hq-shade" data-hq-shade></div>
     <p class="hq-scroll" data-hq-hint><span>スクロール</span>${icon('arrow')}</p>
   </div>
-  ${v.key === 'top' && c.heroBgVideo ? `<div class="hv-bg" aria-hidden="true"><video data-hv-bg data-wide="${ctx.base}${c.heroBgVideo}" data-tall="${ctx.base}${c.heroBgVideoTall || c.heroBgVideo}" muted loop playsinline preload="none" tabindex="-1"></video></div>` : ''}
+  ${heroBg(ctx, v) ? `<div class="hv-bg" aria-hidden="true"><video data-hv-bg data-wide="${ctx.base}${heroBg(ctx, v)}" data-tall="${ctx.base}${heroBg(ctx, v, true)}" muted loop playsinline preload="none" tabindex="-1"></video></div>` : ''}
   <div class="hero hq-hero-body">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -866,6 +876,7 @@ function hqStudentPage(ctx, v) {
   const faqItems = v.faq.map((k) => C.faqPool[k]);
   const body = [
     hqHero(ctx, v),
+    hvVideoSection(ctx, v), // 案Bのときだけ出る（12/26 本人：ほかのページもトップと同じ形に）
     pains(ctx, v),
     // 11/14 本人：お悩み→大丈夫→3つの理由→校舎長のこと→校舎長の実例
     hqReassure(ctx, v),
@@ -890,7 +901,7 @@ function hqStudentPage(ctx, v) {
     hqFirstStep(ctx, v),
     hqFinal(ctx, v),
   ].join('\n');
-  return layout(ctx, { title: v.metaTitle, desc: v.metaDesc, body, pageKey: v.key, lineKey: v.key });
+  return layout(ctx, { title: v.metaTitle, desc: v.metaDesc, body, pageKey: v.key, lineKey: v.key, headExtra: heroBg(ctx, v) ? HERO_AB_HEAD : '' });
 }
 
 export function studentPage(ctx, v) {
@@ -958,7 +969,7 @@ function hqGiftAll(ctx, variants, order) {
 </section>`;
 }
 
-// 12/26 本人：トップだけ「今の最初の画面（A）」と「案B（アイキャッチの動画を背景に流す＋見出し＋ボタン。字幕入りの15秒動画はすぐ下で押して再生。背景は12/26に本人の指示で梅田の写真から動画に変更）」を半分ずつ出して比べる。
+// 12/26 本人：全ページで（はじめはトップだけ。同じ日に広げた。同じ人にはどのページでも同じ版）「今の最初の画面（A）」と「案B（アイキャッチの動画を背景に流す＋見出し＋ボタン。字幕入りの15秒動画はすぐ下で押して再生。背景は12/26に本人の指示で梅田の写真から動画に変更）」を半分ずつ出して比べる。
 // どちらの版かは<head>の小さなスクリプトで、描画の前に決める（ちらつき防止）。同じ人には同じ版（localStorage）。
 // ?v=a / ?v=b で版を指定して開ける。そのアクセスは保存せず、計測に lp_test=1・traffic_type=internal を付ける（GA4で除外できる）
 const HERO_AB_HEAD = `<script>(function(){var d=document.documentElement,K='mc_hero_v',v=null,test=0;
@@ -970,14 +981,15 @@ try{window.dataLayer=window.dataLayer||[];var p={hero_variant:v};if(test){p.lp_t
 })();</script>`;
 
 // 案B：最初の画面の下に置く「15秒でわかる」動画（押したら読み込んで再生。自動再生・くり返しなし）
-function hvVideoSection(ctx) {
-  const c = ctx.config;
-  if (!c.heroVideo) return '';
-  const poster = c.heroVideoPoster ? `${ctx.base}${c.heroVideoPoster}` : '';
+function hvVideoSection(ctx, v) {
+  const c = ctx.config, h = v.hero || {};
+  const src = h.video || c.heroVideo, img = h.poster || c.heroVideoPoster;
+  if (!src || !heroBg(ctx, v)) return '';
+  const poster = img ? `${ctx.base}${img}` : '';
   return `<section class="sec hv-video" id="hv-video" data-hv-video>
   <div class="container narrow center">
     <h2 class="hv-title">15秒でわかる MIRAI CAMP</h2>
-    <div class="hv-player" data-hv-player data-src="${ctx.base}${c.heroVideo}">
+    <div class="hv-player" data-hv-player data-src="${ctx.base}${src}">
       <button class="hv-play" type="button" data-track="hero_video_play" data-where="hero_b" aria-label="MIRAI CAMP 大阪梅田校の紹介動画（15秒・音声なし）を再生する">
         ${poster ? `<img src="${poster}" alt="" width="1280" height="720" loading="lazy">` : ''}
         <span class="hv-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
@@ -1012,7 +1024,7 @@ function hqTopPage(ctx, variants, order) {
   };
   const body = [
     hqHero(ctx, v),
-    hvVideoSection(ctx),
+    hvVideoSection(ctx, v),
     pains(ctx, v),
     chooseSec(ctx, variants, order),
     hqReassure(ctx, v),
@@ -1102,6 +1114,7 @@ function hqCorporatePage(ctx, c) {
   if (!formUrl) ctx.tracker.need('法人の問い合わせフォーム（GoogleフォームのURL）');
   const body = [
     hqHero(ctx, c),
+    hvVideoSection(ctx, c),
     pains(ctx, c),
     story(ctx, c),
     caseStudy(ctx, c),
@@ -1150,7 +1163,7 @@ function hqCorporatePage(ctx, c) {
   </div>
 </section>`,
   ].join('\n');
-  return layout(ctx, { title: c.metaTitle, desc: c.metaDesc, body, pageKey: 'corporate', lineKey: 'corporate' });
+  return layout(ctx, { title: c.metaTitle, desc: c.metaDesc, body, pageKey: 'corporate', lineKey: 'corporate', headExtra: heroBg(ctx, c) ? HERO_AB_HEAD : '' });
 }
 
 export function corporatePage(ctx, c) {

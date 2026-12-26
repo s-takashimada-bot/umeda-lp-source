@@ -9,7 +9,7 @@ export const variants = {
     metaDesc: '毎月の面倒な事務を、自分でAI自動化。AIの基礎からアプリづくりまで、2日間・講師と対面で学ぶ講座です。大阪・梅田（中崎町）の教室で開催。',
     kicker: '経営者・個人事業主の方へ',
     // 11/14 本人：経営者ページのブラッシュアップ（社長の仕事も社員の仕事も）
-    hero: { video: 'assets/video/hero-owner.mp4', videoTall: 'assets/video/hero-owner-tall.mp4', poster: 'assets/video/hero-owner-poster.jpg', posterTall: 'assets/video/hero-owner-tall-poster.jpg' },
+    hero: { video: 'assets/video/hero-owner.mp4', videoTall: 'assets/video/hero-owner-tall.mp4', poster: 'assets/video/hero-owner-poster.jpg', posterTall: 'assets/video/hero-owner-tall-poster.jpg', bg: 'assets/video/hero-owner-bg.mp4', bgTall: 'assets/video/hero-owner-bg-tall.mp4' },
     catch: '社長の仕事も、社員の仕事も。会社の業務、AIでここまで自動化できるで。',
     h1: 'ルーティン業務も、顧客管理も、提案書づくりも。<br>会社の業務を、AIで回す。',
     sub: 'プログラミング未経験でも大丈夫。2日間・講師と対面で、AIの基礎からアプリづくりまで学ぶ講座です。',
@@ -80,7 +80,7 @@ export const variants = {
     metaDesc: 'ネイルサロン・美容室・まつげサロン・エステサロンのオーナーの方へ。シフトも給与〆も、口コミ返信も。ネイルサロン4店舗を経営する校舎長が、自分の店でAIを使って事務を減らしてきました。その最初の一歩を2日間で。大阪・梅田の教室で開催。',
     kicker: 'サロンオーナーの方へ',
     // 11/14 本人：サロン版の動画（ミライちゃん・15秒）
-    hero: { video: 'assets/video/hero-salon.mp4', videoTall: 'assets/video/hero-salon-tall.mp4', poster: 'assets/video/hero-salon-poster.jpg', posterTall: 'assets/video/hero-salon-tall-poster.jpg' },
+    hero: { video: 'assets/video/hero-salon.mp4', videoTall: 'assets/video/hero-salon-tall.mp4', poster: 'assets/video/hero-salon-poster.jpg', posterTall: 'assets/video/hero-salon-tall-poster.jpg', bg: 'assets/video/hero-salon-bg.mp4', bgTall: 'assets/video/hero-salon-bg-tall.mp4' },
     catch: 'サロンの業務、AIでここまで自動化できるで。',
     h1: 'シフトも給与〆も、口コミ返信も。<br>サロンの業務を、AIで回す。',
     sub: 'ネイルサロン、美容室、まつげサロン、エステサロン。どのサロンにも、AIで自動化しやすい毎月の業務があります。ネイルサロン4店舗を経営する校舎長も、自分の店でAIを使って業務を減らしてきました。その最初の一歩を、2日間・講師と対面で。',
@@ -158,7 +158,7 @@ export const variants = {
     key: 'office',
     label: '会社員・副業の方',
     // 11/15 会社員・副業版の動画（夜のオフィス→企画が通る→副業・花屋→定時退社→習いごと帰りの梅田）
-    hero: { video: 'assets/video/hero-office.mp4', videoTall: 'assets/video/hero-office-tall.mp4', poster: 'assets/video/hero-office-poster.jpg', posterTall: 'assets/video/hero-office-tall-poster.jpg' },
+    hero: { video: 'assets/video/hero-office.mp4', videoTall: 'assets/video/hero-office-tall.mp4', poster: 'assets/video/hero-office-poster.jpg', posterTall: 'assets/video/hero-office-tall-poster.jpg', bg: 'assets/video/hero-office-bg.mp4', bgTall: 'assets/video/hero-office-bg-tall.mp4' },
     // 11/15 本人：会社員・副業ページのブラッシュアップ（本業はAIで楽に、浮いた時間とAIの力を副業・やりたいことへ）。収入の数字は出さない
     metaTitle: '会社員・副業のためのAI講座｜MIRAI CAMP® 大阪梅田校',
     metaDesc: '毎月の集計や資料づくりは、AIで自動化。残業を減らして、自分の時間をつくる。身につけたAIの力は、ホームページ制作など副業にも生かせます。大阪・梅田の教室で2日間。',
@@ -232,7 +232,7 @@ export const variants = {
   restaurant: {
     key: 'restaurant',
     // 11/15 飲食店版の動画（縦・横）
-    hero: { video: 'assets/video/hero-restaurant.mp4', videoTall: 'assets/video/hero-restaurant-tall.mp4', poster: 'assets/video/hero-restaurant-poster.jpg', posterTall: 'assets/video/hero-restaurant-tall-poster.jpg' },
+    hero: { video: 'assets/video/hero-restaurant.mp4', videoTall: 'assets/video/hero-restaurant-tall.mp4', poster: 'assets/video/hero-restaurant-poster.jpg', posterTall: 'assets/video/hero-restaurant-tall-poster.jpg', bg: 'assets/video/hero-restaurant-bg.mp4', bgTall: 'assets/video/hero-restaurant-bg-tall.mp4' },
     label: '飲食店オーナーの方',
     metaTitle: '飲食店オーナーのためのAI講座｜MIRAI CAMP® 大阪梅田校',
     metaDesc: '発注もシフトも、繁忙の予測も。お店の業務を、自分でAI自動化。お店の業務をAIで減らしてきた校舎長の実例つき。大阪・梅田の教室で2日間。',

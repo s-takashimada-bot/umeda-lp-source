@@ -98,7 +98,7 @@ export const corporate = {
   // ---------- 本部LPの形（11/12 本人「法人ページも同じ流れを組みつつ、法人向けにアレンジして」） ----------
   layout: 'hq',
   // 11/15 法人版の動画（残業のオフィス→研修の教室→職場で見せる→ホワイトボード→定時退社）
-  hero: { video: 'assets/video/hero-corporate.mp4', videoTall: 'assets/video/hero-corporate-tall.mp4', poster: 'assets/video/hero-corporate-poster.jpg', posterTall: 'assets/video/hero-corporate-tall-poster.jpg' },
+  hero: { video: 'assets/video/hero-corporate.mp4', videoTall: 'assets/video/hero-corporate-tall.mp4', poster: 'assets/video/hero-corporate-poster.jpg', posterTall: 'assets/video/hero-corporate-tall-poster.jpg', bg: 'assets/video/hero-corporate-bg.mp4', bgTall: 'assets/video/hero-corporate-bg-tall.mp4' },
   formCta: true, // LINEではなく、問い合わせフォームへ案内する
   badges: [['people', '講師1名・受講生5名の枠を貸し切り'], ['calendar', '2日間で1人1本つくる'], ['check', '事前研修・フォロー研修つき'], ['yen', '助成金のご相談可']],
   pains: {
